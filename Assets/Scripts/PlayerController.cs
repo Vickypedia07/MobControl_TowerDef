@@ -5,6 +5,7 @@ public class PlayerController : MonoBehaviour
 
     private Camera mainCamera;
     public float rotationSpeed = 360f;
+    public Projectile projectilePrefab;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -15,6 +16,7 @@ public class PlayerController : MonoBehaviour
     void Update()
     {
         RotateTowardsMouse();
+        
         
     }
     public void RotateTowardsMouse()
@@ -30,8 +32,18 @@ public class PlayerController : MonoBehaviour
             {
                 Quaternion targetRotation = Quaternion.LookRotation(direction);
                 transform.rotation = Quaternion.RotateTowards(transform.rotation, targetRotation, rotationSpeed * Time.deltaTime);
+                if(Input.GetMouseButtonDown(0))
+                {
+                    Shoot(direction);
+                }
             }
         }
         
+    }
+
+    void Shoot(Vector3 direction)
+    {
+        Projectile projectile = Instantiate(projectilePrefab, transform.position, Quaternion.LookRotation(direction));
+        projectile.Launch(direction);
     }
 }
