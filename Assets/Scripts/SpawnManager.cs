@@ -6,10 +6,12 @@ public class SpawnManager : MonoBehaviour
     private float spawnRate = 5f;
     
     private float startDelay = 1f;
+    private float minDelay = 1f;
+    private float decrement = 0.2f;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        InvokeRepeating("SpawnEnemy", startDelay, spawnRate);
+        Invoke("SpawnEnemy", startDelay);
     }
 
     // Update is called once per frame
@@ -19,6 +21,9 @@ public class SpawnManager : MonoBehaviour
         spawnPos[0] = new Vector3(10.5f, 1f, -7.5f);
         spawnPos[1] = new Vector3(-10.5f, 1f, 7.5f);
         Instantiate(enemyPrefab, spawnPos[Random.Range(0, spawnPos.Length)], Quaternion.identity);
+
+        Invoke("SpawnEnemy", spawnRate);
+        spawnRate = Mathf.Max(minDelay, spawnRate - decrement);
         
     }
 }
