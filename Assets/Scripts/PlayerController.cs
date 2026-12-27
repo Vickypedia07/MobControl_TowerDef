@@ -6,6 +6,7 @@ public class PlayerController : MonoBehaviour
     private Camera mainCamera;
     public float rotationSpeed = 360f;
     public Projectile projectilePrefab;
+    
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -15,9 +16,7 @@ public class PlayerController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        RotateTowardsMouse();
-        
-        
+        RotateTowardsMouse();        
     }
     public void RotateTowardsMouse()
     {
@@ -34,7 +33,22 @@ public class PlayerController : MonoBehaviour
                 transform.rotation = Quaternion.RotateTowards(transform.rotation, targetRotation, rotationSpeed * Time.deltaTime);
                 if(Input.GetMouseButtonDown(0))
                 {
-                    Shoot(direction);
+                    if(projectilePrefab.score < 50)
+                    {
+                        Shoot(direction);
+                    }
+                    else if(projectilePrefab.score >= 50 && projectilePrefab.score < 100)
+                    {
+                        FirstUpgrade(direction);
+                    }
+                    else if(projectilePrefab.score >= 100 && projectilePrefab.score < 200)
+                    {
+                        SecondUpgrade(direction);
+                    }
+                    else if(projectilePrefab.score >= 200)
+                    {
+                        ThirdUpgrade(direction);
+                    }
                 }
             }
         }
@@ -45,5 +59,31 @@ public class PlayerController : MonoBehaviour
     {
         Projectile projectile = Instantiate(projectilePrefab, transform.position, Quaternion.LookRotation(direction));
         projectile.Launch(direction);
+    }
+
+    void FirstUpgrade(Vector3 direction)
+    {
+        Shoot(direction);
+        Shoot(-direction);
+    }
+
+    void SecondUpgrade(Vector3 direction)
+    {
+        Vector3 offset = new Vector3 (0f, 0f, 2f);
+        Shoot(direction);
+        Shoot(direction + offset);
+    }
+
+    void ThirdUpgrade(Vector3 direction)
+    {
+        
+        Shoot(direction);
+        Shoot(Quaternion.Euler(0f,90f,0f)*direction);
+        Shoot(Quaternion.Euler(0f,45f,0f)*direction);
+        Shoot(Quaternion.Euler(0f,135f,0f)*direction);
+        Shoot(-direction);
+        Shoot(Quaternion.Euler(0f,-135f,0f)*direction);
+        Shoot(Quaternion.Euler(0f,-45f,0f)*direction);
+        Shoot(Quaternion.Euler(0f,-90f,0f)*direction);
     }
 }

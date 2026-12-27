@@ -8,6 +8,8 @@ public class Projectile : MonoBehaviour
 
     private float upperBound = 7.5f;
     private float leftBound = 10.5f;
+    public int score = 0;
+    
 
     public void Launch(Vector3 direction)
     {
@@ -33,6 +35,8 @@ public class Projectile : MonoBehaviour
         
     }
 
+
+
     void OnTriggerEnter(Collider other)
     {
         if (other.CompareTag("Enemy"))
@@ -40,7 +44,9 @@ public class Projectile : MonoBehaviour
             
             Destroy(gameObject);
             Destroy(other.gameObject);
+            score += 10;
         }
         
     }
+    
 }
