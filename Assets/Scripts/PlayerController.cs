@@ -6,6 +6,7 @@ public class PlayerController : MonoBehaviour
     private Camera mainCamera;
     public float rotationSpeed = 360f;
     public Projectile projectilePrefab;
+    public GameManager gameManager;
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -33,19 +34,19 @@ public class PlayerController : MonoBehaviour
                 transform.rotation = Quaternion.RotateTowards(transform.rotation, targetRotation, rotationSpeed * Time.deltaTime);
                 if(Input.GetMouseButtonDown(0))
                 {
-                    if(projectilePrefab.score < 50)
+                    if(gameManager.score < 50)
                     {
                         Shoot(direction);
                     }
-                    else if(projectilePrefab.score >= 50 && projectilePrefab.score < 100)
+                    else if(gameManager.score >= 50 && gameManager.score < 100)
                     {
                         FirstUpgrade(direction);
                     }
-                    else if(projectilePrefab.score >= 100 && projectilePrefab.score < 200)
+                    else if(gameManager.score >= 100 && gameManager.score < 200)
                     {
                         SecondUpgrade(direction);
                     }
-                    else if(projectilePrefab.score >= 200)
+                    else if(gameManager.score >= 200)
                     {
                         ThirdUpgrade(direction);
                     }

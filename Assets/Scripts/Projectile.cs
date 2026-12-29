@@ -8,7 +8,7 @@ public class Projectile : MonoBehaviour
 
     private float upperBound = 7.5f;
     private float leftBound = 10.5f;
-    public int score = 0;
+    private GameManager gameManager;
     
 
     public void Launch(Vector3 direction)
@@ -21,6 +21,7 @@ public class Projectile : MonoBehaviour
     void Start()
     {
         mainCamera = Camera.main;
+        gameManager = GameObject.Find("GameManager").GetComponent<GameManager>();
         
     }
 
@@ -44,7 +45,7 @@ public class Projectile : MonoBehaviour
             
             Destroy(gameObject);
             Destroy(other.gameObject);
-            score += 10;
+            gameManager.UpdateScore(10);
         }
         
     }
