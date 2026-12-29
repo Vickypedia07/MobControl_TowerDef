@@ -42,10 +42,13 @@ public class Projectile : MonoBehaviour
     {
         if (other.CompareTag("Enemy"))
         {
+            if(gameManager.isGameActive)
+            {
+                Destroy(gameObject);
+                Destroy(other.gameObject);
+                gameManager.UpdateScore(10);
+            }
             
-            Destroy(gameObject);
-            Destroy(other.gameObject);
-            gameManager.UpdateScore(10);
         }
         
     }

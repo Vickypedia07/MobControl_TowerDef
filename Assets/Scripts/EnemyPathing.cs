@@ -2,16 +2,24 @@ using UnityEngine;
 
 public class EnemyPathing : MonoBehaviour
 {
-    private float speed = 2f;
-    private float upSpeed = 0.05f;
+    private float speed = 5f;
+    private float upSpeed = 0.25f;
     private float width = 10f;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     private Vector3 target = Vector3.zero;
     private float direction = 1f;
+    private GameManager gameManager;
+
+    void Start()
+    {
+        gameManager = GameObject.Find("GameManager").GetComponent<GameManager>();
+    }
 
     // Update is called once per frame
     void Update()
     {
+        if (!gameManager.isGameActive) return;
+
         Vector3 pos = transform.position;
         if(pos.x > width) direction = -1f;
         if(pos.x < -width) direction = 1f;
@@ -27,6 +35,8 @@ public class EnemyPathing : MonoBehaviour
             if(pos.x == target.x)
             {
                 Destroy(gameObject);
+                gameManager.GameOver();
+                
             }
         }
         transform.position = pos;

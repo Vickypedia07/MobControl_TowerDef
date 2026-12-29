@@ -3,6 +3,7 @@ using UnityEngine;
 public class SpawnManager : MonoBehaviour
 {
     public GameObject enemyPrefab;
+    public GameManager gameManager;
     private float spawnRate = 5f;
     
     private float startDelay = 1f;
@@ -17,6 +18,8 @@ public class SpawnManager : MonoBehaviour
     // Update is called once per frame
     void SpawnEnemy()
     {
+        if(!gameManager.isGameActive) return;
+        
         Vector3[] spawnPos = new Vector3[2];
         spawnPos[0] = new Vector3(10.5f, 1f, -7.5f);
         spawnPos[1] = new Vector3(-10.5f, 1f, 7.5f);
@@ -24,6 +27,7 @@ public class SpawnManager : MonoBehaviour
 
         Invoke("SpawnEnemy", spawnRate);
         spawnRate = Mathf.Max(minDelay, spawnRate - decrement);
+        
         
     }
 }

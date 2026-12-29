@@ -17,6 +17,8 @@ public class PlayerController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if (!gameManager.isGameActive) return;
+
         RotateTowardsMouse();        
     }
     public void RotateTowardsMouse()
@@ -70,9 +72,8 @@ public class PlayerController : MonoBehaviour
 
     void SecondUpgrade(Vector3 direction)
     {
-        Vector3 offset = new Vector3 (0f, 0f, 2f);
-        Shoot(direction);
-        Shoot(direction + offset);
+        Shoot(Quaternion.Euler(0f,-10f,0f)*direction);
+        Shoot(Quaternion.Euler(0f,10f,0f)*direction);
     }
 
     void ThirdUpgrade(Vector3 direction)
