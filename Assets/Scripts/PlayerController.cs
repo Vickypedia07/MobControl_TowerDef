@@ -7,11 +7,13 @@ public class PlayerController : MonoBehaviour
     public float rotationSpeed = 360f;
     public Projectile projectilePrefab;
     public GameManager gameManager;
+    private Animator animator;
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         mainCamera = Camera.main;
+        animator = GetComponentInChildren<Animator>();
     }
 
     // Update is called once per frame
@@ -36,6 +38,7 @@ public class PlayerController : MonoBehaviour
                 transform.rotation = Quaternion.RotateTowards(transform.rotation, targetRotation, rotationSpeed * Time.deltaTime);
                 if(Input.GetMouseButtonDown(0))
                 {
+                    animator.SetTrigger("Shoot");
                     if(gameManager.score < 50)
                     {
                         Shoot(direction);
