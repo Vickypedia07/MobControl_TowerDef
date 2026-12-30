@@ -39,6 +39,11 @@ public class EnemyPathing : MonoBehaviour
                 
             }
         }
+        Vector3 move = pos-transform.position;
+        if(move != Vector3.zero)
+        {
+            transform.rotation = Quaternion.LookRotation(move);
+        }
         transform.position = pos;
     }
 }
