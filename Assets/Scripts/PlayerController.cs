@@ -8,12 +8,15 @@ public class PlayerController : MonoBehaviour
     public Projectile projectilePrefab;
     public GameManager gameManager;
     private Animator animator;
+    private AudioSource fireSound;
+    public AudioClip jump2;
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         mainCamera = Camera.main;
         animator = GetComponentInChildren<Animator>();
+        fireSound = GetComponent<AudioSource>();
     }
 
     // Update is called once per frame
@@ -39,6 +42,7 @@ public class PlayerController : MonoBehaviour
                 if(Input.GetMouseButtonDown(0))
                 {
                     animator.SetTrigger("Shoot");
+                    fireSound.PlayOneShot(jump2,1.0f);
                     if(gameManager.score < 50)
                     {
                         Shoot(direction);

@@ -9,6 +9,7 @@ public class Projectile : MonoBehaviour
     private float upperBound = 7.5f;
     private float leftBound = 10.5f;
     private GameManager gameManager;
+    public ParticleSystem explosion;
     
 
     public void Launch(Vector3 direction)
@@ -44,9 +45,13 @@ public class Projectile : MonoBehaviour
         {
             if(gameManager.isGameActive)
             {
+                ParticleSystem fx = Instantiate(explosion, other.transform.position + Vector3.up * 0.5f,explosion.transform.rotation);
+                fx.Play();
+                Destroy(fx.gameObject, 2f);
                 Destroy(gameObject);
                 Destroy(other.gameObject);
                 gameManager.UpdateScore(10);
+                
             }
             
         }

@@ -9,10 +9,13 @@ public class EnemyPathing : MonoBehaviour
     private Vector3 target = Vector3.zero;
     private float direction = 1f;
     private GameManager gameManager;
+    private AudioSource death;
+    public AudioClip deathSound;
 
     void Start()
     {
         gameManager = GameObject.Find("GameManager").GetComponent<GameManager>();
+        death = GetComponent<AudioSource>();
     }
 
     // Update is called once per frame
@@ -34,6 +37,7 @@ public class EnemyPathing : MonoBehaviour
             pos.x = Mathf.MoveTowards(pos.x, target.x, speed*Time.deltaTime);
             if(pos.x == target.x)
             {
+                AudioSource.PlayClipAtPoint(deathSound, Camera.main.transform.position);
                 Destroy(gameObject);
                 gameManager.GameOver();
                 
